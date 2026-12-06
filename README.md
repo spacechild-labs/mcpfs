@@ -56,6 +56,20 @@ This example uses the public documentation server. [OpenAI Docs MCP](https://dev
 
 For the single-server syntax above, set `MCPFS_BEARER_TOKEN` in the mounting process's environment for an HTTP bearer token. Have the server's auth client acquire or refresh the token and remount after replacing it. Stdio launches the supplied argv directly.
 
+### Refresh tokens with a credential helper
+
+Instead of a fixed token, give an HTTP server `--bearer-token-command PROGRAM` (after the URI, or among a named server's options). The program takes no arguments and prints either the token or `{"token":"...","expires_in":SECONDS}`. mcpfs runs it on first use and caches the token until shortly before it expires (five minutes for a bare token). When the server answers 401, mcpfs drops the token, runs the program again and retries that request once. A 401 means the server did not act on the request. The mount keeps working across token rotation without a remount. A server takes either `--bearer-token-env` or `--bearer-token-command`, not both.
+
+### Check each tool call with a policy command
+
+Put `--policy-command PROGRAM` right after `mount` (or after the virtio-fs backend's `--uid`/`--gid`). Before every tool call, mcpfs runs the program with one JSON document on stdin:
+
+```json
+{"version":1,"event":"tools/call","server":"docs","tool":"search","arguments":{"query":"x"}}
+```
+
+`server` is `null` in a single-server mount. Exit status 0 allows the call. Any other status denies it, and the first line of stdout becomes the reason shown to the caller. A denied call is never sent to the server. A program that cannot start or runs longer than five seconds denies the call. The mount's bearer-token environment variables are removed from the program's environment.
+
 ### Recommendation
 
 Use an `https://` endpoint whenever you supply a bearer token, whether through `MCPFS_BEARER_TOKEN` or a named server's `--bearer-token-env` option. With `http://`, mcpfs sends the token in the clear.

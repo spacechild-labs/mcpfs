@@ -739,6 +739,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcpfs-spacechild"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "futures",
+ "mcpfs-vfs",
+ "reqwest",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "mcpfs-vfs"
 version = "0.1.0"
 dependencies = [
@@ -750,6 +764,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "sse-stream",
+ "tempfile",
  "tokio",
  "url",
 ]
