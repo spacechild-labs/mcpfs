@@ -1,0 +1,23 @@
+[package]
+name = "mcpfs-spacechild"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "SpaceChild policy for mcpfs: KAX entitlement and recorded consent before every tool call"
+
+[[bin]]
+name = "mcpfs-spacechild-policy"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+futures.workspace = true
+mcpfs-vfs = { path = "../vfs" }
+reqwest = { version = "0.13.2", default-features = false, features = ["json", "native-tls"] }
+serde_json.workspace = true
+tokio.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
