@@ -1,5 +1,5 @@
 [workspace]
-members = ["fusefs", "ioctl", "vfs", "virtiofs"]
+members = ["fusefs", "ioctl", "spacechild", "vfs", "virtiofs"]
 resolver = "3"
 
 [workspace.package]
